@@ -1,0 +1,30 @@
+class Solution {
+public:
+    int canBeTypedWords(string text, string brokenLetters) {
+        
+        unordered_set<char>st;
+
+        for(char ch : brokenLetters){
+            st.insert(ch);
+        }
+
+        int ans = 0;
+        stringstream ss(text);
+        string i;
+
+        while(ss >> i){
+            bool flag = true;
+            for(char ch : i){
+                if(st.find(ch) != st.end()){
+                    flag = false;
+                    break;
+                }
+            }
+            if(flag){
+                ans++;
+            }
+        }
+
+        return ans;
+    }
+};
